@@ -1,0 +1,11 @@
+MOS Expert Companion - Exam 5 / Meter 1
+
+1. Abre index.html en Chrome o Edge.
+2. Abre el archivo Excel del proyecto desde workbooks.
+3. Practica una Task a la vez.
+4. Consulta vocabulario, pistas y pasos.
+5. Marca completada cuando termines en Excel.
+
+El progreso se guarda en el navegador de este equipo (localStorage).
+La web no se conecta con Excel ni comprueba las respuestas.
+Algunas tareas con PivotTables requieren preparación de los libros; consulta las notas del instructor incluidas en el ZIP original.

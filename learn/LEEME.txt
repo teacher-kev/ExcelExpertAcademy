@@ -1,0 +1,8 @@
+MOS Expert Academy — módulo Learn
+
+Abre index.html en Chrome o Edge. Es responsive y funciona sin conexión a internet.
+Para enlazar desde tu homepage actual, agrega un vínculo a la ruta de este index.html.
+No se modifican ni incluyen las páginas de exámenes existentes.
+Incluye 45 temas originales organizados en 6 módulos, vocabulario interactivo, actividades nuevas, procedimientos y comprobación.
+Los ejercicios son guías para realizar en Excel con un libro de práctica creado por el usuario; no se incluyen workbooks preparados ni validación automática.
+El progreso se almacena localmente en el navegador.

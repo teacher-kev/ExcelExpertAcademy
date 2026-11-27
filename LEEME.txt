@@ -1,0 +1,5 @@
+MOS Expert Companion — Inicio + Learn + Exámenes
+
+Abre index.html desde esta carpeta.
+La tarjeta Learn abre learn/index.html. Las tarjetas de exámenes mantienen sus rutas originales.
+Para publicar en GitHub Pages, sube el contenido de esta carpeta conservando la estructura.

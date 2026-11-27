@@ -1,0 +1,6 @@
+MOS Expert Companion — Exam 6 / Meter 2
+
+Abre index.html en Chrome o Edge y el Excel correspondiente desde workbooks.
+25 Tasks originales en 5 proyectos. Interfaz de estudio con vocabulario, pistas y pasos en español.
+El progreso se guarda localmente en el navegador.
+IMPORTANTE: revisa Instructor - Required Setup Notes.docx: ciertos ejercicios necesitan PivotTables, PivotCharts o macro previamente configurados.

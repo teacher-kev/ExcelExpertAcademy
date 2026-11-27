@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101b22">
+    <title>MOS Expert Academy | Learn</title>
+    <style>
+        :root {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+            color: #17313d;
+            background: #0c1116
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        a {
+            color: inherit
+        }
+
+        .shell {
+            max-width: 1440px;
+            margin: auto;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 292px minmax(0, 1fr)
+        }
+
+        aside {
+            background: #101b22;
+            color: #dce8ec;
+            padding: 28px 20px;
+            border-right: 1px solid #293842;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: auto
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -.6px
+        }
+
+        .brandlogo {
+            display: grid;
+            place-items: center;
+            background: #def5ef;
+            color: #116f61;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px
+        }
+
+        .tiny {
+            color: #8ca2ac;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            margin: 30px 10px 12px
+        }
+
+        .nav {
+            width: 100%;
+            display: flex;
+            text-align: left;
+            gap: 12px;
+            align-items: center;
+            padding: 13px 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: #c2d0d5;
+            margin: 5px 0
+        }
+
+        .nav:hover,
+        .nav.active {
+            background: #22343b;
+            border-color: #3b5860;
+            color: #fff
+        }
+
+        .nav .number {
+            background: #334950;
+            border-radius: 9px;
+            padding: 7px 9px;
+            font-weight: 800
+        }
+
+        .nav strong {
+            display: block;
+            font-size: 13px
+        }
+
+        .nav small {
+            display: block;
+            font-size: 11px;
+            color: #9cb0b7;
+            margin-top: 3px
+        }
+
+        .sidefoot {
+            margin-top: 25px;
+            border-top: 1px solid #30414a;
+            padding: 20px 8px;
+            color: #a5b8bf;
+            font-size: 12px;
+            line-height: 1.7
+        }
+
+        main {
+            background: #f4f7f8;
+            min-width: 0
+        }
+
+        .top {
+            background: #fff;
+            border-bottom: 1px solid #dbe5e8;
+            padding: 18px 42px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px
+        }
+
+        .top span {
+            color: #657e8b;
+            font-size: 13px
+        }
+
+        .top b {
+            font-size: 14px
+        }
+
+        .wrap {
+            padding: 34px 42px 70px;
+            max-width: 1110px;
+            margin: auto
+        }
+
+        .hero {
+            background: #17313d;
+            color: #fff;
+            border-radius: 24px;
+            padding: 35px 38px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero:after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 45px solid #ffffff0c;
+            border-radius: 50%;
+            right: -85px;
+            top: -110px
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a7d9d2;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 45px);
+            line-height: 1.13;
+            letter-spacing: -1.6px;
+            margin: 13px 0
+        }
+
+        .hero p {
+            max-width: 640px;
+            color: #d4e3e8;
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .stats {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 22px
+        }
+
+        .stat {
+            background: #ffffff16;
+            border: 1px solid #ffffff20;
+            border-radius: 12px;
+            padding: 10px 15px;
+            font-size: 13px
+        }
+
+        .stat strong {
+            font-size: 19px;
+            display: block
+        }
+
+        .sectionhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 10px;
+            margin: 32px 0 15px
+        }
+
+        .sectionhead h2 {
+            font-size: 23px;
+            letter-spacing: -.6px;
+            margin: 0
+        }
+
+        .muted {
+            color: #667e89
+        }
+
+        .sectionhead p {
+            font-size: 13px;
+            margin: 6px 0 0
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dce6e9;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 4px 16px #0e2a3407
+        }
+
+        .course {
+            cursor: pointer;
+            transition: transform .15s, border-color .15s
+        }
+
+        .course:hover {
+            transform: translateY(-2px);
+            border-color: #79b6b0
+        }
+
+        .cardhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .tag {
+            background: #e9f5f2;
+            color: #176f63;
+            border-radius: 30px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .card h3 {
+            margin: 16px 0 8px;
+            font-size: 18px
+        }
+
+        .card p {
+            color: #627986;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .progress {
+            height: 7px;
+            background: #e9eff1;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 15px 0 7px
+        }
+
+        .bar {
+            height: 100%;
+            background: #36a895;
+            border-radius: 30px
+        }
+
+        .meta {
+            font-size: 12px;
+            color: #607985;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .button {
+            border: 0;
+            border-radius: 11px;
+            background: #176f65;
+            color: white;
+            font-weight: 750;
+            padding: 12px 18px
+        }
+
+        .button:hover {
+            background: #0f5c54
+        }
+
+        .button.secondary {
+            background: #eaf1f3;
+            color: #17313d
+        }
+
+        .button.outline {
+            background: #fff;
+            color: #1c5560;
+            border: 1px solid #bfd4da
+        }
+
+        .button:disabled {
+            opacity: .4;
+            cursor: default
+        }
+
+        .lessonintro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .back {
+            border: 0;
+            background: transparent;
+            color: #24746c;
+            font-weight: 750;
+            padding: 8px 0
+        }
+
+        .lessonintro h1 {
+            font-size: clamp(25px, 3vw, 36px);
+            margin: 8px 0
+        }
+
+        .lessonintro p {
+            color: #667e89;
+            margin: 0
+        }
+
+        .topiclist {
+            display: grid;
+            gap: 10px
+        }
+
+        .topicrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1px solid #dce6e9;
+            padding: 17px 19px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: left
+        }
+
+        .topicrow:hover {
+            border-color: #74b4ac
+        }
+
+        .topicrow .num {
+            width: 37px;
+            height: 37px;
+            flex: none;
+            background: #eaf4f2;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: #23766c;
+            font-weight: 800
+        }
+
+        .topicrow .details {
+            flex: 1;
+            min-width: 0
+        }
+
+        .topicrow strong {
+            display: block;
+            font-size: 15px
+        }
+
+        .topicrow small {
+            color: #6b8390;
+            display: block;
+            margin-top: 4px
+        }
+
+        .check {
+            color: #1a9782;
+            font-size: 20px
+        }
+
+        .crumb {
+            color: #6d8490;
+            font-size: 13px;
+            margin-bottom: 20px
+        }
+
+        .lessonpanel {
+            display: grid;
+            gap: 16px
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #dce6e9;
+            border-radius: 18px;
+            padding: 24px
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin: 0 0 12px
+        }
+
+        .panel p {
+            line-height: 1.75;
+            margin: 0;
+            color: #355360
+        }
+
+        .route {
+            background: #edf7f5;
+            border: 1px solid #c9e5e0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #185d56;
+            font-weight: 750;
+            overflow-wrap: anywhere
+        }
+
+        .task {
+            background: #152f3a;
+            color: white;
+            border-radius: 16px;
+            padding: 23px;
+            line-height: 1.7;
+            font-size: 17px
+        }
+
+        .task small {
+            color: #8bd6ca;
+            display: block;
+            letter-spacing: 1px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 12px 0;
+            color: #355360;
+            line-height: 1.6
+        }
+
+        .stepnum {
+            background: #e7f3f0;
+            color: #23776b;
+            font-weight: 800;
+            border-radius: 9px;
+            width: 29px;
+            height: 29px;
+            flex: none;
+            display: grid;
+            place-items: center
+        }
+
+        .vocab {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .word {
+            border: 1px solid #c8dce0;
+            border-radius: 10px;
+            padding: 9px 12px;
+            background: #f7fafb;
+            color: #1e5b65;
+            font-size: 13px
+        }
+
+        .word:hover {
+            background: #e4f2ef
+        }
+
+        .worddetail {
+            background: #f0f7f5;
+            border-radius: 12px;
+            padding: 14px;
+            color: #235e56;
+            margin-top: 13px;
+            line-height: 1.6
+        }
+
+        .answer {
+            background: #eaf7f1;
+            color: #11624d;
+            padding: 12px;
+            border-radius: 11px;
+            margin-top: 12px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+
+        .question {
+            font-weight: 700;
+            margin: 12px 0 !important
+        }
+
+        .footnote {
+            font-size: 12px;
+            color: #6a818d;
+            line-height: 1.6
+        }
+
+        .mobilemenu {
+            display: none
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(max-width:900px) {
+            .shell {
+                grid-template-columns: 1fr
+            }
+
+            aside {
+                position: fixed;
+                z-index: 10;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: min(320px, 88vw);
+                transform: translateX(-102%);
+                transition: transform .2s;
+                box-shadow: 20px 0 50px #0002
+            }
+
+            aside.open {
+                transform: translateX(0)
+            }
+
+            .mobilemenu {
+                display: inline-block;
+                border: 1px solid #d4e1e4;
+                background: white;
+                border-radius: 9px;
+                padding: 8px 11px
+            }
+
+            .top {
+                padding: 15px 22px
+            }
+
+            .wrap {
+                padding: 24px 22px 60px
+            }
+        }
+
+        @media(max-width:620px) {
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                padding: 27px 22px
+            }
+
+            .wrap {
+                padding: 18px 14px 50px
+            }
+
+            .top {
+                padding: 12px 14px
+            }
+
+            .panel {
+                padding: 19px
+            }
+
+            .lessonintro {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .stat {
+                padding: 8px 12px
+            }
+
+            .hero h1 {
+                letter-spacing: -.8px
+            }
+
+            .topicrow {
+                padding: 13px
+            }
+
+            .task {
+                font-size: 15px;
+                padding: 19px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <aside id="side">
+            <div class="brand">
+                <div class="brandlogo">
+                    <a style="text-decoration: none;" href="../index.html">✦</a>
+                </div>
+                <div>Teacher Kevin<br>
+                    <span style="font-weight:400;color:#a9d6cf">MOS Expert Academy</span>
+                </div>
+            </div>
+            <div class="tiny">LEARNING PATH</div>
+            <div id="sidebar">
+            </div>
+            <div class="sidefoot">
+                Aprende con Excel abierto.<br>Prácticas originales · Inglés técnico · Guías en español.<br><br>
+                Este módulo es independiente: enlázalo desde tu homepage actual.
+            </div>
+        </aside>
+
+        <main>
+            <div class="top">
+                <div style="display:flex;align-items:center;gap:13px"><button class="mobilemenu"
+                        onclick="document.getElementById('side').classList.toggle('open')"
+                        aria-label="Abrir menú">☰</button><b>MOS Expert Academy</b><span> / Learn</span></div><span
+                    id="topProgress">Ruta de aprendizaje</span>
+            </div>
+            <div class="wrap" id="app"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

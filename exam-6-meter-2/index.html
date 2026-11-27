@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MOS Expert Companion | Guía de estudio</title>
+    <style>
+      :root {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        color: #182b3b;
+        background: #f5f7fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        min-height: 100vh;
+      }
+      .side {
+        background: #102d40;
+        color: #f2f7fb;
+        padding: 26px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #0ba59b;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .muted {
+        color: #a7bac8;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .side h4 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #8fa9b9;
+        margin: 34px 8px 13px;
+      }
+      .project {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: #d9e8f0;
+        text-align: left;
+        padding: 13px 12px;
+        border-radius: 11px;
+        margin-bottom: 5px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .project.active {
+        background: #1c495a;
+        color: white;
+      }
+      .project:hover {
+        background: #235267;
+      }
+      .pnumber {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        background: #315b6d;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+      .project b {
+        display: block;
+        font-size: 13px;
+      }
+      .project small {
+        display: block;
+        color: #a9c0cc;
+        margin-top: 5px;
+      }
+      .main {
+        padding: 36px 5vw 70px;
+        max-width: 1120px;
+        width: 100%;
+        margin: auto;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 26px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #6d8292;
+        font-weight: 800;
+      }
+      .top h1 {
+        font-size: 27px;
+        letter-spacing: -0.7px;
+        margin: 7px 0;
+      }
+      .chip {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        background: #e5f4f2;
+        color: #127b73;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 750;
+      }
+      .card {
+        background: white;
+        border: 1px solid #e2e8ed;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px #17364d08;
+        padding: 26px;
+        margin-bottom: 20px;
+      }
+      .taskhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .progress {
+        height: 7px;
+        border-radius: 99px;
+        background: #e9eef2;
+        margin: 17px 0 22px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        background: #0d9f91;
+        border-radius: 99px;
+        transition: width 0.25s;
+      }
+      .tasktitle {
+        font-size: 25px;
+        letter-spacing: -0.5px;
+        margin: 5px 0 10px;
+      }
+      .tag {
+        font-size: 12px;
+        color: #37657c;
+        background: #eaf3f7;
+        border-radius: 6px;
+        padding: 6px 10px;
+        display: inline-block;
+      }
+      .taskcopy {
+        font-size: 18px;
+        line-height: 1.75;
+        margin: 20px 0 8px;
+        color: #1b3546;
+      }
+      .term {
+        background: #ecf8f6;
+        color: #0b776f;
+        border: 0;
+        border-bottom: 2px dotted #13a99a;
+        padding: 1px 3px;
+        border-radius: 3px;
+        font-size: inherit;
+      }
+      .term:hover {
+        background: #c7eee8;
+      }
+      .hintline {
+        font-size: 12px;
+        color: #748896;
+        margin: 0;
+      }
+      .wordbox {
+        margin-top: 15px;
+        background: #eff9f7;
+        border-left: 4px solid #10a79b;
+        border-radius: 9px;
+        padding: 14px 17px;
+        line-height: 1.6;
+      }
+      .wordbox strong {
+        display: block;
+        color: #076b64;
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        padding: 5px;
+        background: #eef2f5;
+        border-radius: 12px;
+        margin: 0 0 22px;
+      }
+      .tabs button {
+        border: 0;
+        background: transparent;
+        color: #536c7b;
+        border-radius: 9px;
+        padding: 12px 16px;
+        flex: 1;
+        font-weight: 700;
+      }
+      .tabs button.active {
+        background: white;
+        color: #0d736e;
+        box-shadow: 0 2px 8px #0a26330d;
+      }
+      .panel {
+        min-height: 190px;
+      }
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 17px;
+      }
+      .panel p {
+        line-height: 1.65;
+        color: #536778;
+      }
+      .btn {
+        background: #0d827a;
+        color: white;
+        border: 1px solid #0d827a;
+        border-radius: 10px;
+        padding: 12px 17px;
+        font-weight: 750;
+      }
+      .btn:hover:not(:disabled) {
+        background: #0a6d67;
+      }
+      .btn.outline {
+        background: white;
+        color: #23495a;
+        border-color: #d7e2e8;
+      }
+      .btn.outline:hover:not(:disabled) {
+        background: #f1f7f8;
+      }
+      .btnrow {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .hint {
+        border: 1px solid #e0ecee;
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin: 10px 0;
+        background: #f8fbfc;
+        line-height: 1.55;
+      }
+      .stepbox {
+        background: #f0f7f7;
+        border-radius: 14px;
+        padding: 22px;
+        line-height: 1.75;
+        min-height: 130px;
+      }
+      .stepnum {
+        color: #0d8179;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 9px;
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        border-top: 1px solid #e5edf0;
+        padding-top: 20px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .complete {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .complete input {
+        width: 19px;
+        height: 19px;
+        accent-color: #0d9688;
+      }
+      .navigation {
+        display: flex;
+        gap: 9px;
+      }
+      .lesson {
+        color: #4e7889;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .notice {
+        background: #fff9e9;
+        border: 1px solid #f3e3b6;
+        border-radius: 12px;
+        padding: 14px 17px;
+        color: #82631b;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+      .mobilemenu {
+        display: none;
+      }
+      .status {
+        font-size: 13px;
+        color: #557382;
+      }
+      .download {
+        margin-top: 24px;
+        display: block;
+        color: #a9d5d0;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .alltasks {
+        margin-top: 14px;
+      }
+      .taskdot {
+        display: inline-flex;
+        border: 1px solid #355768;
+        background: #173b50;
+        color: #bdd1dc;
+        border-radius: 8px;
+        padding: 7px 10px;
+        margin: 3px;
+        font-size: 11px;
+      }
+      .taskdot.current {
+        background: #0c9b8e;
+        color: white;
+        border-color: #0c9b8e;
+      }
+      .taskdot.done {
+        border-color: #65c7a9;
+        color: #8de1c3;
+      }
+      .small {
+        font-size: 12px;
+        color: #7b919f;
+      }
+      .stepcontrols {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        border: 1px solid #dce6e9;
+        background: white;
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #47687a;
+      }
+      .pill.active {
+        background: #d9f2ee;
+        color: #096f66;
+      }
+      .wordtokens {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 15px;
+      }
+      .wordtokens button {
+        border: 1px solid #cce8e5;
+        border-radius: 8px;
+        background: #f2fbf9;
+        color: #14776f;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      .wordtokens button:hover {
+        background: #d6f2ed;
+      }
+      @media (max-width: 860px) {
+        .app {
+          display: block;
+        }
+        .side {
+          position: static;
+          height: auto;
+          padding: 15px;
+        }
+        .side h4,
+        .side .project,
+        .side .alltasks,
+        .side .muted,
+        .download {
+          display: none;
+        }
+        .brand {
+          margin: 0;
+        }
+        .mobilemenu {
+          display: block;
+          color: #d0e5eb;
+          margin-top: 12px;
+        }
+        .mobilemenu select {
+          width: 100%;
+          padding: 10px;
+          border-radius: 9px;
+          background: #214b5f;
+          color: white;
+          border: 1px solid #527181;
+        }
+        .main {
+          padding: 23px 15px 50px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .top h1 {
+          font-size: 22px;
+        }
+        .tasktitle {
+          font-size: 21px;
+        }
+        .taskcopy {
+          font-size: 16px;
+        }
+        .tabs button {
+          padding: 10px 7px;
+          font-size: 12px;
+        }
+        .navigation {
+          width: 100%;
+        }
+        .navigation button {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <div class="brand">
+          <div class="logo">
+            <a style="text-decoration: none;" href="../index.html">✦</a>
+          </div>
+          <span>MOS Expert<br />Companion</span>
+        </div>
+        <div class="muted">
+          Tu guía interactiva para el examen MO-211 · Microsoft Excel 365
+        </div>
+        <h4>Proyectos del examen</h4>
+        <div id="projects"></div>
+        <div class="mobilemenu">
+          <select id="mobileprojects" aria-label="Elegir proyecto"></select>
+        </div>
+        <h4>Tasks del proyecto</h4>
+        <div id="dots" class="alltasks"></div>
+        <a class="download" href="workbooks/" onclick="return false;"
+          >Abre el Excel correspondiente desde la carpeta workbooks</a
+        >
+      </aside>
+      <main class="main">
+        <div class="top">
+          <div>
+            <div class="eyebrow">Entrenamiento guiado · Exam 6 / Meter 2</div>
+            <h1 id="projecttitle"></h1>
+            <div class="status" id="totalprogress"></div>
+          </div>
+          <div class="chip">◉ Modo estudio</div>
+        </div>
+        <div class="notice">
+          Trabaja en Excel mientras sigues la guía. Las respuestas no se
+          escriben aquí: marca la Task cuando la hayas completado en el
+          Workbook. Algunas Tasks de PivotTables, PivotCharts y macros requieren
+          preparación previa indicada en el documento del instructor.
+        </div>
+        <div class="card">
+          <div class="taskhead">
+            <div class="eyebrow" id="taskcounter"></div>
+            <div class="lesson" id="lesson"></div>
+          </div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <h2 class="tasktitle" id="skill"></h2>
+          <div class="tag" id="category"></div>
+          <div class="eyebrow" style="margin-top: 28px">
+            ORIGINAL TASK · ENGLISH
+          </div>
+          <div class="taskcopy" id="instruction"></div>
+          <p class="hintline">
+            Las expresiones resaltadas son interactivas. También puedes
+            consultar el vocabulario debajo.
+          </p>
+          <div id="wordtokens" class="wordtokens"></div>
+          <div id="wordbox" class="wordbox" hidden></div>
+        </div>
+        <div class="card">
+          <div class="tabs">
+            <button data-tab="understand" class="active">Comprender</button
+            ><button data-tab="hints">Pistas</button
+            ><button data-tab="steps">Resolver</button>
+          </div>
+          <div id="panel" class="panel"></div>
+          <div class="foot">
+            <label class="complete"
+              ><input type="checkbox" id="complete" /> He completado esta Task
+              en Excel</label
+            >
+            <div class="navigation">
+              <button class="btn outline" id="prev">← Anterior</button
+              ><button class="btn" id="next">Siguiente Task →</button>
+            </div>
+          </div>
+        </div>
+        <p class="small">
+          Las pistas y los pasos son material de estudio en español. Los nombres
+          de comandos se mantienen en inglés para coincidir con la interfaz del
+          examen.
+        </p>
+      </main>
+    </div>
+    <script>
+      const projects = [
+        {
+          name: "EcoBuild Procurement",
+          tasks: [
+            'Protect the structure of the current workbook with the password "124" so users cannot add, delete, move, or hide worksheets.',
+            'On the "Partners" worksheet, apply a custom number format to the "Partner ID" column that displays the "#" symbol followed by five digits, padded with leading zeros. For example, 123 must display as #00123.',
+            'On the "Purchases" worksheet, in the "Purchase Total" column, create an Icon Sets conditional formatting rule that displays a Pink Circle for values greater than or equal to 1000, a Yellow Circle for values less than 1000 and greater than or equal to 200, and a Gray Circle for values less than 200.',
+            'On the "Purchases" worksheet, in J5, enter a formula to return the single largest "Purchase Total" based on the "Partner" and "Material" criteria in J3 and J4.',
+            'On the "Purchase Review" worksheet, configure the PivotTable to display a blank line below the last "Partner" in each "Material" section.',
+          ],
+          content: [
+            {
+              original:
+                'Protect the structure of the current workbook with the password "124" so users cannot add, delete, move, or hide worksheets.',
+              skill: "Protect Workbook Structure",
+              lesson: "1",
+              concept:
+                "Evitar que se agreguen, eliminen, muevan u oculten hojas del libro.",
+              hints: [
+                "Se protege el libro, no una hoja individual.",
+                "La opción está en Review.",
+                "Busca Protect Workbook y la opción Structure.",
+              ],
+              steps: [
+                "Abre Review → Protect Workbook.",
+                "Activa Structure si se solicita.",
+                "Escribe la contraseña 124 y confírmala.",
+                "Comprueba que no sea posible mover o agregar hojas.",
+              ],
+            },
+            {
+              original:
+                'On the "Partners" worksheet, apply a custom number format to the "Partner ID" column that displays the "#" symbol followed by five digits, padded with leading zeros. For example, 123 must display as #00123.',
+              skill: "Custom Number Format",
+              lesson: "1",
+              concept:
+                "Mostrar IDs con # y cinco dígitos sin modificar el valor almacenado.",
+              hints: [
+                "El dato sigue siendo numérico.",
+                "Usa Format Cells → Number.",
+                "En Custom, el símbolo literal # debe ir entre comillas.",
+              ],
+              steps: [
+                "Selecciona la columna Partner ID en Partners.",
+                "Abre Format Cells → Number → Custom.",
+                'Escribe el código "#"00000.',
+                "Confirma y comprueba que 123 se muestre #00123.",
+              ],
+            },
+            {
+              original:
+                'On the "Purchases" worksheet, in the "Purchase Total" column, create an Icon Sets conditional formatting rule that displays a Pink Circle for values greater than or equal to 1000, a Yellow Circle for values less than 1000 and greater than or equal to 200, and a Gray Circle for values less than 200.',
+              skill: "Icon Sets",
+              lesson: "3",
+              concept:
+                "Crear una regla de iconos con tres límites numéricos exactos.",
+              hints: [
+                "Usa Home → Conditional Formatting.",
+                "Selecciona Icon Sets y administra la regla.",
+                "Ajusta Type a Number y los límites 1000 y 200.",
+              ],
+              steps: [
+                "Selecciona los valores de Purchase Total en Purchases.",
+                "Abre Home → Conditional Formatting → Icon Sets.",
+                "En Manage Rules → Edit Rule, elige los círculos indicados.",
+                "Configura Pink Circle para >=1000; Yellow Circle para >=200; Gray Circle para <200.",
+                "Asegura que Type sea Number y aplica la regla.",
+              ],
+            },
+            {
+              original:
+                'On the "Purchases" worksheet, in J5, enter a formula to return the single largest "Purchase Total" based on the "Partner" and "Material" criteria in J3 and J4.',
+              skill: "MAXIFS",
+              lesson: "2",
+              concept:
+                "Obtener el mayor total que cumpla simultáneamente dos criterios.",
+              hints: [
+                "Necesitas el máximo condicionado, no un MAX simple.",
+                "El resultado depende de J3 y J4.",
+                "La función MAXIFS admite rango máximo y pares rango/criterio.",
+              ],
+              steps: [
+                "Ve a Purchases, celda J5.",
+                "Identifica las columnas Purchase Total, Partner y Material.",
+                "Escribe =MAXIFS(rango_total,rango_partner,J3,rango_material,J4) usando los rangos reales.",
+                "Comprueba que J5 devuelve un único valor máximo.",
+              ],
+            },
+            {
+              original:
+                'On the "Purchase Review" worksheet, configure the PivotTable to display a blank line below the last "Partner" in each "Material" section.',
+              skill: "PivotTable Blank Rows",
+              lesson: "3",
+              concept:
+                "Modificar una tabla dinámica existente para separar visualmente grupos.",
+              hints: [
+                "No insertes filas manualmente.",
+                "Selecciona la PivotTable en Purchase Review.",
+                "Busca Blank Rows en la pestaña Design.",
+              ],
+              steps: [
+                "Selecciona una celda de la PivotTable en Purchase Review.",
+                "Abre PivotTable Design → Blank Rows.",
+                "Elige Insert Blank Line After Each Item.",
+                "Verifica una línea en blanco tras cada Partner dentro de Material.",
+              ],
+            },
+          ],
+        },
+        {
+          name: "Aviation Training Center",
+          tasks: [
+            'On the "Scores" worksheet, group all rows that have "A" in the "Section" column. Do not create any other groups.',
+            'On the "Scores" worksheet, in the "Assessment Results" table, create a formula-based conditional formatting rule that displays the "Name" column in Red font (Standard Colors) if the average of the four assessments is less than 60.',
+            'In the "Report" macro, update the "PrintTitleRows" and "PrintGridlines" properties so that rows 1:3 repeat as print title rows and gridlines do not print.',
+            'On the "Performance Summary" worksheet, in A4, create a PivotTable using the "Scores" data. Show a row for each "Section" and the average "Best Result" for each Section, formatted to one decimal place.',
+          ],
+          content: [
+            {
+              original:
+                'On the "Scores" worksheet, group all rows that have "A" in the "Section" column. Do not create any other groups.',
+              skill: "Group Rows",
+              lesson: "1",
+              concept:
+                "Agrupar únicamente las filas cuyos registros pertenecen a Section A.",
+              hints: [
+                "La herramienta Group está en Data → Outline.",
+                "Las filas deben formar el grupo solicitado.",
+                "No agrupes encabezados ni otras secciones.",
+              ],
+              steps: [
+                "En Scores, identifica las filas cuyo Section es A.",
+                "Selecciona únicamente esas filas (ordénalas o reúnelas si es necesario sin alterar datos requeridos).",
+                "Abre Data → Group → Rows.",
+                "Comprueba que no haya otros grupos.",
+              ],
+            },
+            {
+              original:
+                'On the "Scores" worksheet, in the "Assessment Results" table, create a formula-based conditional formatting rule that displays the "Name" column in Red font (Standard Colors) if the average of the four assessments is less than 60.',
+              skill: "Formula-Based Conditional Formatting",
+              lesson: "3",
+              concept:
+                "Aplicar fuente roja a Name si el promedio de cuatro evaluaciones es menor que 60.",
+              hints: [
+                "La regla debe usar una fórmula.",
+                "El formato se aplica a Name, pero la fórmula evalúa las cuatro notas.",
+                "Usa AVERAGE con referencias de fila relativas.",
+              ],
+              steps: [
+                "Selecciona las celdas de Name dentro de Assessment Results.",
+                "Abre Home → Conditional Formatting → New Rule.",
+                "Elige Use a formula to determine which cells to format.",
+                "Introduce =AVERAGE(rango_de_las_cuatro_notas_de_la_primera_fila)<60 con referencias adecuadas.",
+                "En Format → Font selecciona Red (Standard Colors) y confirma.",
+              ],
+            },
+            {
+              original:
+                'In the "Report" macro, update the "PrintTitleRows" and "PrintGridlines" properties so that rows 1:3 repeat as print title rows and gridlines do not print.',
+              skill: "Modify Report Macro",
+              lesson: "6",
+              concept:
+                "Modificar propiedades de impresión de una macro existente.",
+              hints: [
+                "No crees una macro nueva: modifica Report.",
+                "Usa Developer → Visual Basic.",
+                "Las propiedades se configuran en PageSetup.",
+              ],
+              steps: [
+                "Abre Developer → Visual Basic (Alt+F11).",
+                "Busca la macro Report existente.",
+                'Dentro del objeto PageSetup, establece .PrintTitleRows = "$1:$3".',
+                "Establece .PrintGridlines = False.",
+                "Guarda en un formato compatible con macros y prueba la macro.",
+              ],
+            },
+            {
+              original:
+                'On the "Performance Summary" worksheet, in A4, create a PivotTable using the "Scores" data. Show a row for each "Section" and the average "Best Result" for each Section, formatted to one decimal place.',
+              skill: "Create PivotTable",
+              lesson: "3",
+              concept:
+                "Crear una tabla dinámica que promedie Best Result por Section.",
+              hints: [
+                "La tabla debe comenzar en A4.",
+                "Section pertenece al área Rows.",
+                "Best Result debe resumirse con Average, no Sum.",
+              ],
+              steps: [
+                "Selecciona los datos de Scores.",
+                "Abre Insert → PivotTable y coloca el destino en Performance Summary!A4.",
+                "Arrastra Section a Rows y Best Result a Values.",
+                "En Value Field Settings selecciona Average.",
+                "En Number Format muestra 1 decimal.",
+              ],
+            },
+          ],
+        },
+        {
+          name: "Specialty Food Wholesalers",
+          tasks: [
+            'On the "Dispatches" worksheet, modify the existing conditional formatting rule applied to the largest values in the "Discount" column. Change the font style to Bold and the font color to Green, Accent 6, Darker 25% (Theme Colors). Do not add or remove rules.',
+            'On the "Warehouse" worksheet, in H3, enter a formula that returns the total "Quantity" for products with "Status" equal to "In Stock" and "Discontinued" equal to "Yes".',
+            'On the "Dispatches" worksheet, in the "Territory" column, enter a formula that displays each customer’s "Territory" by matching the "Customer ID" with the "ID" column on the "Clients" worksheet.',
+            'On the "Catalog" worksheet, in D4, enter a formula that displays A4:B80 sorted by "Unit Price" in descending order.',
+            'On the "Client Contacts" worksheet, insert a slicer that filters the PivotTable by "Territory", and display only customers in "Switzerland".',
+            'On the "Dispatch Analysis" worksheet, configure the PivotChart to show only Report Filter Buttons.',
+          ],
+          content: [
+            {
+              original:
+                'On the "Dispatches" worksheet, modify the existing conditional formatting rule applied to the largest values in the "Discount" column. Change the font style to Bold and the font color to Green, Accent 6, Darker 25% (Theme Colors). Do not add or remove rules.',
+              skill: "Modify Existing Conditional Formatting",
+              lesson: "3",
+              concept:
+                "Cambiar el formato de una regla existente sin crear ni borrar reglas.",
+              hints: [
+                "Selecciona la regla existente.",
+                "Usa Conditional Formatting → Manage Rules.",
+                "Edit Rule permite cambiar Font.",
+              ],
+              steps: [
+                "En Dispatches selecciona el rango Discount.",
+                "Abre Home → Conditional Formatting → Manage Rules.",
+                "Edita la regla que destaca los valores mayores.",
+                "En Format → Font selecciona Bold.",
+                "Aplica Green, Accent 6, Darker 25% (Theme Colors) sin alterar las demás reglas.",
+              ],
+            },
+            {
+              original:
+                'On the "Warehouse" worksheet, in H3, enter a formula that returns the total "Quantity" for products with "Status" equal to "In Stock" and "Discontinued" equal to "Yes".',
+              skill: "SUMIFS",
+              lesson: "2",
+              concept:
+                "Sumar Quantity cuando Status sea In Stock y Discontinued sea Yes.",
+              hints: [
+                "Se necesitan dos criterios simultáneos.",
+                "SUMIFS suma un rango y filtra por otros rangos.",
+                "El resultado va en Warehouse!H3.",
+              ],
+              steps: [
+                "Ve a Warehouse!H3.",
+                "Identifica las columnas Quantity, Status y Discontinued.",
+                'Escribe =SUMIFS(rango_quantity,rango_status,"In Stock",rango_discontinued,"Yes").',
+                "Verifica el resultado con los registros coincidentes.",
+              ],
+            },
+            {
+              original:
+                'On the "Dispatches" worksheet, in the "Territory" column, enter a formula that displays each customer’s "Territory" by matching the "Customer ID" with the "ID" column on the "Clients" worksheet.',
+              skill: "Lookup Customer Territory",
+              lesson: "2",
+              concept:
+                "Recuperar Territory de Clients mediante el identificador del cliente.",
+              hints: [
+                "Se debe buscar una coincidencia exacta.",
+                "XLOOKUP permite buscar ID y devolver Territory.",
+                "La fórmula se replica en la columna de Dispatches.",
+              ],
+              steps: [
+                "En Dispatches selecciona la primera celda de Territory.",
+                "Identifica Customer ID en Dispatches y ID/Territory en Clients.",
+                "Escribe =XLOOKUP(celda_customer_id,Clients!rango_ID,Clients!rango_Territory).",
+                "Rellena las filas correspondientes y verifica las coincidencias.",
+              ],
+            },
+            {
+              original:
+                'On the "Catalog" worksheet, in D4, enter a formula that displays A4:B80 sorted by "Unit Price" in descending order.',
+              skill: "SORT Descending",
+              lesson: "2",
+              concept:
+                "Mostrar dinámicamente A4:B80 ordenado por Unit Price de mayor a menor.",
+              hints: [
+                "La función SORT genera una matriz derramada.",
+                "El orden descendente utiliza -1.",
+                "La fórmula empieza en Catalog!D4.",
+              ],
+              steps: [
+                "Ve a Catalog!D4 y verifica que el área de derrame esté libre.",
+                "Identifica cuál columna de A4:B80 contiene Unit Price.",
+                "Escribe =SORT(A4:B80,indice_columna_precio,-1).",
+                "Comprueba que los precios estén en orden descendente.",
+              ],
+            },
+            {
+              original:
+                'On the "Client Contacts" worksheet, insert a slicer that filters the PivotTable by "Territory", and display only customers in "Switzerland".',
+              skill: "Insert PivotTable Slicer",
+              lesson: "3",
+              concept:
+                "Agregar un segmentador y filtrar clientes de Switzerland.",
+              hints: [
+                "Selecciona la PivotTable existente.",
+                "El slicer debe corresponder al campo Territory.",
+                "Elige Switzerland en el segmentador.",
+              ],
+              steps: [
+                "En Client Contacts selecciona la PivotTable.",
+                "Abre PivotTable Analyze → Insert Slicer.",
+                "Marca Territory y confirma.",
+                "Selecciona Switzerland para mostrar únicamente ese territorio.",
+              ],
+            },
+            {
+              original:
+                'On the "Dispatch Analysis" worksheet, configure the PivotChart to show only Report Filter Buttons.',
+              skill: "PivotChart Field Buttons",
+              lesson: "3",
+              concept:
+                "Mostrar únicamente los botones Report Filter del gráfico dinámico.",
+              hints: [
+                "No se trata de los filtros de una tabla normal.",
+                "Selecciona el PivotChart.",
+                "Usa Field Buttons en PivotChart Analyze.",
+              ],
+              steps: [
+                "Selecciona el PivotChart existente en Dispatch Analysis.",
+                "Abre PivotChart Analyze → Field Buttons.",
+                "Oculta los botones de Axis, Legend y Value Field.",
+                "Deja visibles únicamente Report Filter Buttons.",
+              ],
+            },
+          ],
+        },
+        {
+          name: "Smart Mobility Services",
+          tasks: [
+            "Configure Excel to save AutoRecover information every 6 minutes.",
+            'All cells on the "Service Sites" worksheet are unlocked. Lock only F4:F10, then protect the worksheet with password "123", allowing users to select and format cells.',
+            'On the "Revenue Projection" worksheet, in C8:G8, use Fill Series to project 12 percent annual growth for the "London" branch.',
+            'On the "Member Rewards" worksheet, in C4, enter a formula using RANDARRAY to randomly assign $10, $20, or $30 gift cards to each member for every quarter. Arithmetic operations or additional functions may be used.',
+            'On the "Service Orders" worksheet, in G3, revise the formula to display the total "Quantity" of parts with a "Due Date" before today, excluding today.',
+            'On the "Branches" worksheet, create a chart that displays "Units in Service" for each branch as Clustered Column and "Maximum Units" as Line with Markers on the same chart. Use "Branch" cities as horizontal axis labels.',
+          ],
+          content: [
+            {
+              original:
+                "Configure Excel to save AutoRecover information every 6 minutes.",
+              skill: "AutoRecover Settings",
+              lesson: "1",
+              concept:
+                "Establecer el intervalo de autorrecuperación de Excel en seis minutos.",
+              hints: [
+                "Es una configuración de Excel, no del libro.",
+                "Busca File → Options.",
+                "La frecuencia está en Save.",
+              ],
+              steps: [
+                "Abre File → Options → Save.",
+                "Activa Save AutoRecover information every.",
+                "Establece 6 minutes y confirma.",
+              ],
+            },
+            {
+              original:
+                'All cells on the "Service Sites" worksheet are unlocked. Lock only F4:F10, then protect the worksheet with password "123", allowing users to select and format cells.',
+              skill: "Selective Sheet Protection",
+              lesson: "4",
+              concept:
+                "Bloquear solo F4:F10 y permitir seleccionar y dar formato a celdas.",
+              hints: [
+                "Todas las celdas comienzan desbloqueadas.",
+                "La casilla Locked está en Format Cells → Protection.",
+                "La protección se activa desde Review.",
+              ],
+              steps: [
+                "En Service Sites selecciona F4:F10.",
+                "Abre Format Cells → Protection y marca Locked.",
+                "Abre Review → Protect Sheet.",
+                "Escribe la contraseña 123.",
+                "Permite seleccionar celdas y Format Cells; confirma.",
+              ],
+            },
+            {
+              original:
+                'On the "Revenue Projection" worksheet, in C8:G8, use Fill Series to project 12 percent annual growth for the "London" branch.',
+              skill: "Fill Series Growth",
+              lesson: "1",
+              concept:
+                "Proyectar crecimiento anual de 12 % usando Fill Series.",
+              hints: [
+                "No basta con copiar el valor inicial.",
+                "La opción está en Home → Fill → Series.",
+                "Growth usa un factor multiplicativo de 1.12.",
+              ],
+              steps: [
+                "En Revenue Projection revisa el valor inicial de London en C8.",
+                "Selecciona C8:G8.",
+                "Abre Home → Fill → Series.",
+                "Selecciona Series in Rows, Type Growth y Step value 1.12.",
+                "Confirma la proyección de 12 % anual.",
+              ],
+            },
+            {
+              original:
+                'On the "Member Rewards" worksheet, in C4, enter a formula using RANDARRAY to randomly assign $10, $20, or $30 gift cards to each member for every quarter. Arithmetic operations or additional functions may be used.',
+              skill: "RANDARRAY Gift Cards",
+              lesson: "2",
+              concept:
+                "Asignar aleatoriamente tarjetas de 10, 20 o 30 dólares por trimestre.",
+              hints: [
+                "RANDARRAY devuelve números aleatorios.",
+                "Puedes generar enteros entre 1 y 3.",
+                "Multiplicar por 10 produce 10, 20 o 30.",
+              ],
+              steps: [
+                "Ve a Member Rewards!C4.",
+                "Determina las dimensiones de la matriz de miembros y trimestres.",
+                "Introduce =RANDARRAY(filas,columnas,1,3,TRUE)*10 ajustando filas y columnas.",
+                "Verifica que solo aparezcan 10, 20 o 30 y que la matriz pueda derramarse.",
+              ],
+            },
+            {
+              original:
+                'On the "Service Orders" worksheet, in G3, revise the formula to display the total "Quantity" of parts with a "Due Date" before today, excluding today.',
+              skill: "SUMIFS Before Today",
+              lesson: "2",
+              concept:
+                "Modificar la fórmula existente para sumar Quantity con Due Date anterior a hoy.",
+              hints: [
+                "Debes modificar G3, no crear una fórmula en otra celda.",
+                "La condición es estrictamente anterior a TODAY().",
+                'Usa el criterio "<"&TODAY().',
+              ],
+              steps: [
+                "Ve a Service Orders!G3 y examina la fórmula existente.",
+                "Identifica los rangos Quantity y Due Date.",
+                'Ajusta la fórmula a =SUMIFS(rango_quantity,rango_due_date,"<"&TODAY()).',
+                "Verifica que las órdenes con fecha de hoy queden excluidas.",
+              ],
+            },
+            {
+              original:
+                'On the "Branches" worksheet, create a chart that displays "Units in Service" for each branch as Clustered Column and "Maximum Units" as Line with Markers on the same chart. Use "Branch" cities as horizontal axis labels.',
+              skill: "Combo Chart",
+              lesson: "3",
+              concept:
+                "Combinar columnas agrupadas y línea con marcadores por ciudad.",
+              hints: [
+                "Se requiere un Combo Chart.",
+                "Units in Service debe ser Clustered Column.",
+                "Maximum Units debe ser Line with Markers.",
+              ],
+              steps: [
+                "En Branches selecciona las ciudades y ambas series.",
+                "Abre Insert → Combo → Create Custom Combo Chart.",
+                "Configura Units in Service como Clustered Column.",
+                "Configura Maximum Units como Line with Markers.",
+                "Verifica que las etiquetas horizontales sean las ciudades de Branch.",
+              ],
+            },
+          ],
+        },
+        {
+          name: "Antique Book Marketplace",
+          tasks: [
+            'On the "Collectors" worksheet, keep only the latest record for each collector and remove all other duplicate rows based on "Collector ID".',
+            'On the "Pricing" worksheet, use Goal Seek to determine the change in D4 that results in "Profit" of $500 in F4.',
+            'On the "Offers" worksheet, create a Histogram chart using "Offer" values, with a bin width of 1000, an Overflow bin for values over 2500, and bin range labels displayed with 0 decimal places. Keep all other default settings.',
+            'On the "Offer Analysis" worksheet, modify the PivotTable to group dates into intervals of 5 days, accepting the default start and end dates.',
+          ],
+          content: [
+            {
+              original:
+                'On the "Collectors" worksheet, keep only the latest record for each collector and remove all other duplicate rows based on "Collector ID".',
+              skill: "Remove Duplicates",
+              lesson: "1",
+              concept: "Conservar el registro más reciente por Collector ID.",
+              hints: [
+                "Remove Duplicates conserva la primera ocurrencia.",
+                "Ordena los registros de más recientes a más antiguos primero.",
+                "Usa Collector ID como único criterio de duplicado.",
+              ],
+              steps: [
+                "En Collectors identifica la columna de fecha que indica el registro más reciente.",
+                "Ordena por esa fecha de más reciente a más antiguo.",
+                "Selecciona la tabla y abre Data → Remove Duplicates.",
+                "Marca solo Collector ID como criterio.",
+                "Confirma y verifica que se conserva el registro más reciente de cada collector.",
+              ],
+            },
+            {
+              original:
+                'On the "Pricing" worksheet, use Goal Seek to determine the change in D4 that results in "Profit" of $500 in F4.',
+              skill: "Goal Seek",
+              lesson: "2",
+              concept:
+                "Encontrar el valor de D4 que produce Profit = 500 en F4.",
+              hints: [
+                "La herramienta está en What-If Analysis.",
+                "Set cell es la celda del resultado.",
+                "By changing cell es la entrada que Excel ajusta.",
+              ],
+              steps: [
+                "Ve a Pricing.",
+                "Abre Data → What-If Analysis → Goal Seek.",
+                "Set cell: F4; To value: 500; By changing cell: D4.",
+                "Ejecuta y acepta el resultado.",
+              ],
+            },
+            {
+              original:
+                'On the "Offers" worksheet, create a Histogram chart using "Offer" values, with a bin width of 1000, an Overflow bin for values over 2500, and bin range labels displayed with 0 decimal places. Keep all other default settings.',
+              skill: "Histogram Chart",
+              lesson: "3",
+              concept:
+                "Crear un histograma con intervalos de 1000 y desbordamiento mayor que 2500.",
+              hints: [
+                "Utiliza Insert → Statistic Chart → Histogram.",
+                "Las opciones del eje incluyen Bin width.",
+                "Overflow bin fija el límite superior.",
+              ],
+              steps: [
+                "Selecciona los valores Offer en Offers.",
+                "Abre Insert → Insert Statistic Chart → Histogram.",
+                "En Format Axis establece Bin width = 1000.",
+                "Activa Overflow bin y establece 2500.",
+                "En Number configura 0 decimal places para las etiquetas de intervalos.",
+              ],
+            },
+            {
+              original:
+                'On the "Offer Analysis" worksheet, modify the PivotTable to group dates into intervals of 5 days, accepting the default start and end dates.',
+              skill: "PivotTable Date Grouping",
+              lesson: "3",
+              concept:
+                "Agrupar fechas de una PivotTable existente en intervalos de cinco días.",
+              hints: [
+                "No debes crear otra PivotTable.",
+                "Haz clic derecho sobre una fecha dentro de la PivotTable.",
+                "Group permite seleccionar Days y Number of days.",
+              ],
+              steps: [
+                "En Offer Analysis selecciona una fecha de la PivotTable existente.",
+                "Haz clic derecho → Group.",
+                "Selecciona Days e introduce Number of days = 5.",
+                "Mantén los valores predeterminados Starting at y Ending at.",
+                "Confirma y comprueba los grupos.",
+              ],
+            },
+          ],
+        },
+      ];
+      const vocab = {
+        worksheet: [
+          "Hoja de cálculo",
+          "Pestaña específica dentro de un libro de Excel.",
+        ],
+        workbook: ["Libro de Excel", "Archivo que contiene una o más hojas."],
+        lock: [
+          "Bloquear",
+          "Marcar celdas para impedir su edición cuando la hoja esté protegida.",
+        ],
+        unlocked: [
+          "Desbloqueadas",
+          "Celdas que pueden editarse cuando la hoja está protegida.",
+        ],
+        protect: ["Proteger", "Activar restricciones de edición o estructura."],
+        password: [
+          "Contraseña",
+          "Clave requerida para aplicar o retirar protección.",
+        ],
+        allow: ["Permitir", "Habilitar una acción en una hoja protegida."],
+        format: [
+          "Dar formato",
+          "Modificar presentación visual de celdas o datos.",
+        ],
+        display: ["Mostrar", "Presentar el resultado solicitado."],
+        "greater than": [
+          "Mayor que",
+          "Condición estricta que excluye el valor límite.",
+        ],
+        "less than": [
+          "Menor que",
+          "Condición estricta que excluye el valor límite.",
+        ],
+        "greater than or equal": [
+          "Mayor o igual que",
+          "Condición que incluye el valor límite.",
+        ],
+        total: ["Total", "Suma o importe acumulado."],
+        rows: ["Filas", "Conjunto horizontal de celdas."],
+        column: ["Columna", "Conjunto vertical de celdas."],
+        formula: ["Fórmula", "Expresión calculada en una celda."],
+        function: ["Función", "Operación predefinida de Excel."],
+        randomly: [
+          "Aleatoriamente",
+          "Sin un orden fijo; puede cambiar con recálculo.",
+        ],
+        quarter: [
+          "Trimestre",
+          "Periodo de tres meses; normalmente cuatro al año.",
+        ],
+        AutoRecover: [
+          "Autorrecuperación",
+          "Guarda información temporal para recuperación tras cierres inesperados.",
+        ],
+        "What-If Analysis": [
+          "Análisis de hipótesis",
+          "Herramientas para calcular resultados según entradas variables.",
+        ],
+        "Goal Seek": [
+          "Buscar objetivo",
+          "Encuentra el valor de una celda necesario para lograr un resultado.",
+        ],
+        ungroup: [
+          "Desagrupar",
+          "Eliminar un esquema de agrupación sin borrar los datos.",
+        ],
+        "conditional formatting": [
+          "Formato condicional",
+          "Reglas que cambian apariencia según valores.",
+        ],
+        rule: ["Regla", "Condición y formato aplicado a un rango."],
+        icon: ["Icono", "Símbolo visual utilizado por una regla."],
+        flag: ["Bandera", "Icono de indicador de estado."],
+        fee: ["Tarifa", "Cantidad cobrada por una actividad o servicio."],
+        PivotTable: [
+          "Tabla dinámica",
+          "Resumen interactivo de registros mediante campos.",
+        ],
+        PivotChart: [
+          "Gráfico dinámico",
+          "Gráfico vinculado a una tabla dinámica.",
+        ],
+        "blank line": [
+          "Línea en blanco",
+          "Espacio insertado entre elementos de un informe.",
+        ],
+        "custom number format": [
+          "Formato numérico personalizado",
+          "Código que modifica cómo se presenta un valor sin cambiarlo.",
+        ],
+        abbreviated: ["Abreviado", "Forma corta de un término, como Jan."],
+        list: [
+          "Lista",
+          "Secuencia de resultados que puede derramarse en varias celdas.",
+        ],
+        update: ["Actualizar", "Reflejar cambios en los datos o criterios."],
+        Histogram: ["Histograma", "Gráfico que agrupa números en intervalos."],
+        bins: ["Intervalos", "Rangos numéricos del histograma."],
+        width: ["Anchura", "Tamaño de cada intervalo."],
+        "value field": [
+          "Campo de valores",
+          "Campo resumido en el área Values de una tabla dinámica.",
+        ],
+        "Grand Total": [
+          "Total general",
+          "Suma de todas las categorías del resumen.",
+        ],
+        "decimal places": [
+          "Decimales",
+          "Cantidad de dígitos mostrados después del separador decimal.",
+        ],
+        "Data Bar": [
+          "Barra de datos",
+          "Formato condicional que dibuja una barra proporcional al valor.",
+        ],
+        "Gradient Fill": [
+          "Relleno degradado",
+          "Color que cambia gradualmente de intensidad.",
+        ],
+        "Solid Border": [
+          "Borde sólido",
+          "Línea continua alrededor de un elemento.",
+        ],
+        average: ["Promedio", "Media aritmética de valores."],
+        filter: [
+          "Filtrar",
+          "Mostrar solo los registros que cumplen un criterio.",
+        ],
+        stacked: ["Apilado", "Series colocadas como segmentos de una barra."],
+        "secondary axis": [
+          "Eje secundario",
+          "Escala adicional usada por otra serie del gráfico.",
+        ],
+        "Line with Markers": [
+          "Línea con marcadores",
+          "Gráfico de líneas con puntos visibles.",
+        ],
+        "Clustered Column": [
+          "Columnas agrupadas",
+          "Gráfico con columnas una junto a otra.",
+        ],
+        "Passing Score": [
+          "Nota mínima aprobatoria",
+          "Puntaje requerido para aprobar.",
+        ],
+        "Letter Grade": [
+          "Calificación con letra",
+          "Conversión de puntaje a una categoría alfabética.",
+        ],
+        "based on": ["Basado en", "Usar un dato como criterio o referencia."],
+        existing: [
+          "Existente",
+          "Objeto o regla ya creada que debe modificarse.",
+        ],
+        modify: ["Modificar", "Cambiar algo que ya existe, sin recrearlo."],
+        insert: ["Insertar", "Agregar un objeto, como tabla o gráfico."],
+        create: ["Crear", "Construir un objeto o regla nuevo."],
+        only: ["Únicamente", "Excluye cualquier otro valor o elemento."],
+        using: ["Utilizando", "Señala herramienta o dato de origen."],
+        change: ["Cambiar", "Actualizar un valor o configuración."],
+        sum: ["Suma", "Agregación de valores numéricos."],
+        percent: ["Porcentaje", "Proporción respecto de un total."],
+        structure: [
+          "Estructura del libro",
+          "Protección que impide agregar, eliminar, mover u ocultar hojas.",
+        ],
+        padded: [
+          "Completado con ceros",
+          "Rellena un número con ceros a la izquierda.",
+        ],
+        "leading zeros": [
+          "Ceros iniciales",
+          "Ceros que se muestran antes de los dígitos.",
+        ],
+        "Icon Sets": [
+          "Conjuntos de iconos",
+          "Formato condicional que muestra símbolos según límites.",
+        ],
+        "Pink Circle": [
+          "Círculo rosado",
+          "Icono utilizado en una regla de formato condicional.",
+        ],
+        "Yellow Circle": [
+          "Círculo amarillo",
+          "Icono utilizado en una regla de formato condicional.",
+        ],
+        "Gray Circle": [
+          "Círculo gris",
+          "Icono utilizado en una regla de formato condicional.",
+        ],
+        largest: ["Mayor", "Valor máximo dentro de los datos."],
+        criteria: ["Criterios", "Condiciones que deben cumplir los registros."],
+        Section: ["Sección", "Categoría de estudiantes o registros."],
+        assessments: [
+          "Evaluaciones",
+          "Resultados usados para calcular un promedio.",
+        ],
+        macro: [
+          "Macro",
+          "Conjunto de instrucciones VBA que automatiza tareas.",
+        ],
+        PrintTitleRows: [
+          "Filas de título de impresión",
+          "Filas repetidas en cada página impresa.",
+        ],
+        PrintGridlines: [
+          "Imprimir líneas de cuadrícula",
+          "Propiedad que determina si se imprimen las cuadrículas.",
+        ],
+        font: ["Fuente", "Apariencia tipográfica de los caracteres."],
+        Bold: ["Negrita", "Estilo de texto con mayor grosor."],
+        "descending order": ["Orden descendente", "Ordenar de mayor a menor."],
+        slicer: [
+          "Segmentador de datos",
+          "Control visual para filtrar tablas dinámicas.",
+        ],
+        "Report Filter Buttons": [
+          "Botones de filtro de informe",
+          "Botones de filtro mostrados en un gráfico dinámico.",
+        ],
+        "Fill Series": [
+          "Rellenar series",
+          "Herramienta para generar progresiones numéricas.",
+        ],
+        "annual growth": ["Crecimiento anual", "Incremento aplicado cada año."],
+        RANDARRAY: [
+          "Matriz aleatoria",
+          "Función que genera varios números aleatorios.",
+        ],
+        "before today": [
+          "Antes de hoy",
+          "Fechas anteriores al día actual, excluyendo hoy.",
+        ],
+        duplicate: [
+          "Duplicado",
+          "Registro repetido según un campo seleccionado.",
+        ],
+        latest: ["Más reciente", "Registro con fecha más nueva."],
+        "Overflow bin": [
+          "Intervalo de desbordamiento",
+          "Agrupa valores superiores a un umbral.",
+        ],
+        intervals: [
+          "Intervalos",
+          "Grupos de valores o fechas con tamaño definido.",
+        ],
+        "one decimal place": [
+          "Un decimal",
+          "Mostrar exactamente una cifra decimal.",
+        ],
+        matching: [
+          "Coincidencia",
+          "Localizar el registro correspondiente a un identificador.",
+        ],
+      };
+      let pi = 0,
+        ti = 0,
+        tab = "understand",
+        hint = 0,
+        step = 0;
+      let done = {};
+      try {
+        done = JSON.parse(
+          localStorage.getItem("mos-companion-exam6-meter2-v1") || "{}",
+        );
+      } catch (e) {}
+      const $ = (id) => document.getElementById(id),
+        cur = () => projects[pi].content[ti],
+        key = () => pi + "-" + ti;
+      function save() {
+        try {
+          localStorage.setItem(
+            "mos-companion-exam6-meter2-v1",
+            JSON.stringify(done),
+          );
+        } catch (e) {}
+      }
+      function navigate(p, t) {
+        pi = p;
+        ti = t;
+        tab = "understand";
+        hint = 0;
+        step = 0;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function render() {
+        let p = projects[pi],
+          c = cur(),
+          total = Object.keys(done).filter((k) => done[k]).length;
+        $("projects").innerHTML = projects
+          .map(
+            (x, i) =>
+              `<button class="project ${i === pi ? "active" : ""}" data-p="${i}"><span class="pnumber">${i + 1}</span><span><b>${x.name}</b><small>${x.content.filter((_, j) => done[i + "-" + j]).length}/${x.content.length} Tasks completadas</small></span></button>`,
+          )
+          .join("");
+        $("projects")
+          .querySelectorAll("button")
+          .forEach((b) => (b.onclick = () => navigate(+b.dataset.p, 0)));
+        $("mobileprojects").innerHTML = projects
+          .map((x, i) => `<option value="${i}">${i + 1}. ${x.name}</option>`)
+          .join("");
+        $("mobileprojects").value = pi;
+        $("mobileprojects").onchange = (e) => navigate(+e.target.value, 0);
+        $("dots").innerHTML = p.content
+          .map(
+            (_, i) =>
+              `<button class="taskdot ${i === ti ? "current" : ""} ${done[pi + "-" + i] ? "done" : ""}" data-t="${i}">${done[pi + "-" + i] ? "✓ " : " "}${i + 1}</button>`,
+          )
+          .join("");
+        $("dots")
+          .querySelectorAll("button")
+          .forEach((b) => (b.onclick = () => navigate(pi, +b.dataset.t)));
+        $("projecttitle").textContent = p.name;
+        $("totalprogress").textContent =
+          `${total} de 25 Tasks completadas en total`;
+        $("taskcounter").textContent =
+          `PROJECT ${pi + 1} · TASK ${ti + 1} OF ${p.content.length}`;
+        $("lesson").textContent = "LESSON " + c.lesson;
+        $("bar").style.width = ((ti + 1) / p.content.length) * 100 + "%";
+        $("skill").textContent = c.skill;
+        $("category").textContent = "Skill · " + c.skill;
+        const matches = Object.keys(vocab).sort((a, b) => b.length - a.length),
+          pattern = new RegExp(
+            "\\b(" +
+              matches
+                .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+                .join("|") +
+              ")\\b",
+            "gi",
+          );
+        const escaped = (s) =>
+          s
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        // tokenize raw text while preserving source text; use a single matching pass
+        let raw = c.original,
+          parts = [],
+          last = 0,
+          m;
+        pattern.lastIndex = 0;
+        while ((m = pattern.exec(raw))) {
+          parts.push(escaped(raw.slice(last, m.index)));
+          parts.push(
+            `<button class="term" data-word="${escaped(m[0].toLowerCase())}">${escaped(m[0])}</button>`,
+          );
+          last = pattern.lastIndex;
+        }
+        parts.push(escaped(raw.slice(last)));
+        $("instruction").innerHTML = parts.join("");
+        let words = [
+          ...new Set(
+            [...raw.matchAll(new RegExp(pattern.source, "gi"))].map((x) =>
+              x[0].toLowerCase(),
+            ),
+          ),
+        ].slice(0, 12);
+        $("wordtokens").innerHTML = words
+          .map(
+            (w) => `<button data-word="${escaped(w)}">${escaped(w)}</button>`,
+          )
+          .join("");
+        $("wordbox").hidden = true;
+        document.querySelectorAll("[data-word]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              let v = vocab[b.dataset.word];
+              if (!v) return;
+              $("wordbox").hidden = false;
+              $("wordbox").innerHTML =
+                "<strong>" +
+                escaped(b.textContent) +
+                " → " +
+                escaped(v[0]) +
+                "</strong>" +
+                escaped(v[1]);
+            }),
+        );
+        $("complete").checked = !!done[key()];
+        $("complete").onchange = (e) => {
+          done[key()] = e.target.checked;
+          save();
+          render();
+        };
+        $("prev").disabled = pi === 0 && ti === 0;
+        $("next").disabled =
+          pi === projects.length - 1 && ti === p.content.length - 1;
+        $("prev").onclick = () =>
+          ti > 0
+            ? navigate(pi, ti - 1)
+            : navigate(pi - 1, projects[pi - 1].content.length - 1);
+        $("next").onclick = () =>
+          ti < p.content.length - 1
+            ? navigate(pi, ti + 1)
+            : navigate(pi + 1, 0);
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+          b.onclick = () => {
+            tab = b.dataset.tab;
+            renderPanel();
+          };
+        });
+        renderPanel();
+      }
+      function renderPanel() {
+        document
+          .querySelectorAll("[data-tab]")
+          .forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        let c = cur(),
+          p = $("panel");
+        if (tab === "understand") {
+          p.innerHTML = `<h3>¿Qué me están pidiendo?</h3><p>${c.concept}</p><p>Primero identifica la herramienta y la hoja mencionada en la Task. Intenta realizarla en Excel antes de abrir las pistas.</p><div class="btnrow"><button class="btn" id="goHints">Necesito una pista →</button><button class="btn outline" id="goSteps">Ver pasos</button></div>`;
+          $("goHints").onclick = () => {
+            tab = "hints";
+            renderPanel();
+          };
+          $("goSteps").onclick = () => {
+            tab = "steps";
+            renderPanel();
+          };
+        } else if (tab === "hints") {
+          p.innerHTML = `<h3>Pistas progresivas <span class="small">(${hint} de ${c.hints.length})</span></h3>${
+            hint
+              ? c.hints
+                  .slice(0, hint)
+                  .map(
+                    (x, i) =>
+                      `<div class="hint">💡 <b>Pista ${i + 1}.</b> ${x}</div>`,
+                  )
+                  .join("")
+              : "<p>Intenta la Task antes de descubrir la primera pista.</p>"
+          }<div class="btnrow"><button class="btn" id="moreHint" ${hint >= c.hints.length ? "disabled" : ""}>${hint >= c.hints.length ? "Todas las pistas reveladas" : "Revelar siguiente pista"}</button><button class="btn outline" id="goSteps">Solución guiada</button></div>`;
+          $("moreHint").onclick = () => {
+            hint++;
+            renderPanel();
+          };
+          $("goSteps").onclick = () => {
+            tab = "steps";
+            renderPanel();
+          };
+        } else {
+          p.innerHTML = `<h3>Solución paso a paso</h3><div class="stepbox"><div class="stepnum">PASO ${step + 1} DE ${c.steps.length}</div>${c.steps[step]}</div><div class="stepcontrols"><button class="btn outline" id="prevStep" ${step === 0 ? "disabled" : ""}>← Paso anterior</button><button class="btn" id="nextStep" ${step === c.steps.length - 1 ? "disabled" : ""}>Siguiente paso →</button></div><p class="small">Realiza este paso en Excel antes de avanzar.</p>`;
+          $("prevStep").onclick = () => {
+            step--;
+            renderPanel();
+          };
+          $("nextStep").onclick = () => {
+            step++;
+            renderPanel();
+          };
+        }
+      }
+      render();
+    </script>
+  </body>
+</html>
